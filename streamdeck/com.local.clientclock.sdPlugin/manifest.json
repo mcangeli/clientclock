@@ -1,0 +1,74 @@
+{
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+  "Name": "ClientClock",
+  "Version": "1.1.0.0",
+  "Author": "Local Tools",
+  "Description": "Local client and activity timers with monthly timesheet export. Requires the ClientClock Windows app.",
+  "Category": "ClientClock",
+  "CategoryIcon": "images/category",
+  "Icon": "images/plugin",
+  "UUID": "com.local.clientclock",
+  "CodePath": "plugin.js",
+  "Nodejs": {
+    "Version": "20"
+  },
+  "OS": [
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Software": {
+    "MinimumVersion": "6.9"
+  },
+  "SDKVersion": 2,
+  "PropertyInspectorPath": "inspector.html",
+  "Actions": [
+    {
+      "Name": "Client timer",
+      "UUID": "com.local.clientclock.timer",
+      "Icon": "images/action",
+      "Tooltip": "Start or stop a client timer. Starting another client switches timers.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": false,
+      "DisableAutomaticStates": true,
+      "States": [
+        {
+          "Image": "images/idle",
+          "TitleAlignment": "middle",
+          "FontSize": 13
+        },
+        {
+          "Image": "images/running",
+          "TitleAlignment": "middle",
+          "FontSize": 13
+        }
+      ]
+    },
+    {
+      "Name": "Stop timer",
+      "UUID": "com.local.clientclock.stop",
+      "Icon": "images/action",
+      "Tooltip": "Stop whichever client is currently running.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": false,
+      "DisableAutomaticStates": true,
+      "States": [
+        {
+          "Image": "images/idle",
+          "TitleAlignment": "middle",
+          "FontSize": 13
+        },
+        {
+          "Image": "images/running",
+          "TitleAlignment": "middle",
+          "FontSize": 13
+        }
+      ]
+    }
+  ]
+}

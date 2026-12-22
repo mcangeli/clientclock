@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>ClientClock button</title>
+<style>
+body{font:12px 'Segoe UI',sans-serif;background:#2d2d2d;color:#e6e6e6;margin:16px}label{display:block;margin:14px 0 6px;color:#bdbdbd}input,select,button{box-sizing:border-box;width:100%;padding:8px;border:1px solid #555;border-radius:5px;background:#3d3d3d;color:white}button{cursor:pointer;background:#235bce;border:0;margin:12px 0}p{line-height:1.5;color:#bbb}#status{white-space:pre-wrap;color:#8de5c0}small{color:#aaa}
+</style></head><body>
+<strong>ClientClock · Local time tracking</strong>
+<p>Your connection is shared by every ClientClock button. Pair once, then just choose a client.</p>
+<details id="connectionDetails"><summary>Connection settings · all buttons</summary>
+<label for="token">Connection code (enter once)</label><input id="token" type="password" autocomplete="off" placeholder="Paste your connection code once">
+<label for="port">Local port</label><input id="port" type="number" value="47831" min="1024" max="65535">
+</details>
+<button id="load" disabled>Load clients</button>
+<div id="clientFields"><label for="client">Client / activity</label><select id="client"><option value="">Load clients to choose…</option></select>
+<label for="label">Button label (optional)</label><input id="label" maxlength="28" placeholder="Use client name"></div>
+<p id="status">Keep ClientClock running. Closing its window minimizes it.</p>
+<small>Press to start. Press again to stop. Another client switches the timer.</small>
+<script>
+let socket, context, action, settings = {}, loadTimeout;
+const $ = id => document.getElementById(id);
+$('status').textContent='Waiting for Stream Deck connection…';
+window.onerror=message=>{$('status').textContent='Settings panel error: '+message;};
+function send(event,payload){if(socket?.readyState===1){socket.send(JSON.stringify({event,context,action,payload}));return true;}return false;}
+function save(){settings={clientId:$('client').value||settings.clientId||'',label:$('label').value};send('setSettings',settings);}
+function finishLoad(){clearTimeout(loadTimeout);$('load').disabled=false;}
+function load(){
+ if(socket?.readyState!==1){$('status').textContent='Stream Deck connection is not ready. Select another key, then return to this one.';return;}
+ save();
+ const token=$('token').value.trim();
+ if(token&&!/^[a-f0-9]{64}$/.test(token)){$('status').textContent='Paste the connection code from ClientClock → Stream Deck settings.';$('connectionDetails').open=true;return;}
+ $('status').textContent='Connecting…';$('load').disabled=true;
+ clearTimeout(loadTimeout);loadTimeout=setTimeout(()=>{finishLoad();$('status').textContent='No reply from the plugin. Restart the ClientClock plugin or Stream Deck, then try again.';},6000);
+ send('sendToPlugin',{settings:token?{token,port:Number($('port').value)||47831}:{}});
+}
+window.connectElgatoStreamDeckSocket=(port,uuid,event,info,actionInfo)=>{
+ // Outgoing PI commands use its registration UUID, not actionInfo.context.
+ // Stream Deck routes these commands to the associated key itself.
+ const item=JSON.parse(actionInfo);context=uuid;action=item.action;settings=item.payload.settings||{};
+ $('token').value=settings.token||'';$('port').value=settings.port||47831;$('label').value=settings.label||'';
+ if(action.endsWith('.stop'))$('clientFields').style.display='none';
+ socket=new WebSocket('ws://127.0.0.1:'+port);
+ socket.onopen=()=>{socket.send(JSON.stringify({event,uuid}));$('load').disabled=false;load();};
+ socket.onclose=()=>{finishLoad();$('load').disabled=true;$('status').textContent='Stream Deck disconnected. Select another key, then return to this one.';};
+ socket.onerror=()=>{$('status').textContent='Could not connect to Stream Deck. Reopen this key’s settings.';};
+ socket.onmessage=e=>{const msg=JSON.parse(e.data);if(msg.event!=='sendToPropertyInspector')return;
+  finishLoad();
+  if(msg.payload.error){$('status').textContent=msg.payload.error;$('connectionDetails').open=true;return;}
+  if(msg.payload.connection){$('token').value=msg.payload.connection.token;$('port').value=msg.payload.connection.port;$('connectionDetails').open=false;}
+  $('client').replaceChildren(new Option('Choose a client / activity…',''));
+  for(const c of msg.payload.clients)$('client').add(new Option(c.name,String(c.id)));
+  $('client').value=String(settings.clientId||'');
+  $('status').textContent=msg.payload.clients.length?'Connected for all buttons. Choose a client for this key.':'Connected for all buttons. Add clients in ClientClock, then load again.';
+  if(action.endsWith('.stop'))$('status').textContent='Connected for all buttons. This key stops the active timer.';
+ };
+};
+$('load').onclick=load;for(const id of ['token','port','client','label'])$(id).addEventListener('change',save);
+</script></body></html>

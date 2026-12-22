@@ -1,0 +1,205 @@
+CLIENTCLOCK 1.5 — PHONEBOX CONTROLS
+
+New: File > PhoneBox setup enables a local PhoneBox panel with client buttons,
+start/stop/switching, a live timer, and Open app. No extra connection code is needed.
+See phonebox/README.md for the three shortcuts and Custom HTML widget setup.
+PhoneBox is optional; keep its desktop agent and ClientClock running on the PC.
+The bridge and widget have automated coverage; a physical phone test is pending.
+
+UPDATING TO 1.5
+Back up your data and exit ClientClock during a break. Replace ClientClock.exe
+and copy the phonebox folder into your existing app folder. Keep your data folder.
+Reopen the app. Stream Deck pairing and existing entries stay in your data folder.
+The Stream Deck plugin is unchanged and does not need reinstalling for this update.
+
+Previous feature and setup notes follow.
+CLIENTCLOCK 1.4 — LOCAL CLIENT TIME TRACKING
+
+NEW IN 1.4
+• Clients have a Billable by default checkbox when you add or edit them.
+  Use the “…” beside a client button to change its default for NEW entries.
+• Individual activities have a Billable activity checkbox. Double-click a saved
+  entry to change it, or use Edit activity beside the running timer.
+• Non-billable entries keep their full actual time but contribute zero billable
+  hours. App totals and all three exports distinguish non-billable time.
+
+Existing entries remain billable after upgrading, preserving previous reports.
+Changing a client default does NOT change earlier or currently running entries.
+Edit those activities individually when you want to change their billing status.
+Upgrading an older database first saves a pre-1.4 backup in data/backups.
+
+NEW IN 1.3
+• Rounded billable hours: each entry rounds UP to the next quarter hour.
+  For example, 40 minutes = 0.75 hours; 60 minutes = 1.00 hour.
+• Edit notes on the running task without stopping or restarting its timer.
+• Today’s actual and billable totals, including the running timer, above the timer.
+• Monthly exports now include a third CSV with daily totals.
+
+UPDATING AN EXISTING COPY
+Back up your data using File > Back up data. Exit ClientClock, then copy the new
+ClientClock.exe into your existing app folder, replacing the old EXE. Keep your
+existing data folder and connection.json. Reopen ClientClock from that folder.
+The Stream Deck plugin does not need reinstalling for the 1.4 app features.
+If you want an active timer to continue, wait until a break to update instead.
+
+NEW HERE?
+Open START HERE.pdf for a short setup guide and annotated screenshot tour.
+ClientClock screenshot.png shows example clients and time entries only.
+
+SHARING WITH COWORKERS
+Send the supplied ClientClock-Windows.zip through your normal file-sharing
+channel. It contains the app, Stream Deck installer, guide, and example screenshot.
+Each coworker should extract their own copy on their PC and follow START HERE.pdf.
+Do not send your working app folder with its data folder or connection code.
+Each person has their own client list and timesheet; this version has no team sync.
+
+START WITH WINDOWS
+Use File > Start with Windows to enable or disable automatic startup for your
+Windows account. When enabled, ClientClock opens minimized after you sign in.
+It does not start a client timer automatically. Your Stream Deck keys will be
+ready once the app starts. Launching ClientClock normally opens its window.
+
+This setting belongs to the installed location. If you move the app folder,
+open it from the new location and enable Start with Windows again to update
+the startup path. New shared copies do not enable startup without being asked.
+
+APPEARANCE
+Use the appearance dropdown at the top right to choose Light, Dark, or Follow
+Windows. Your choice is saved on this computer. Follow Windows is the default
+for new installations, and updates automatically when Windows appearance changes.
+Your own installed copy can use Dark while coworkers use Follow Windows.
+
+The current client is highlighted in green, with a large elapsed-time display.
+The Stop timer button stops the active session. Client cards work like your
+Stream Deck keys: click to start, click again to stop, or another client to switch.
+Use the month arrows to move between timesheets. File actions are in the File
+dropdown at the top of the window.
+
+GET STARTED
+1. Keep this ClientClock folder somewhere you want to keep the app and its data.
+   If you received a ZIP, extract it before launching anything.
+2. Double-click ClientClock.exe. No Python installation or account is needed.
+3. Click “Add client” for each client and any general activities.
+4. Click a client to start. Click it again to stop. Click a different client
+   to end the first session and start the next, with no overlapping timers.
+
+CONNECT YOUR STREAM DECK
+1. Double-click com.local.clientclock.streamDeckPlugin to install it in Elgato
+   Stream Deck. Requires Windows 10/11 and Stream Deck software 6.9 or later.
+2. In ClientClock, click “Stream Deck settings”, then “Copy connection code”.
+3. In Stream Deck, find the ClientClock category and drag “Client timer” to a key.
+4. On your first key, expand “Connection settings” and paste the code. Leave
+   port 47831. The connection is saved for ALL ClientClock buttons.
+5. Click “Load clients”, then select the client or activity for that key.
+6. Add more keys and just choose their client — no need to paste the code again.
+   You can also duplicate a configured key and change its selected client.
+7. Optional: add a “Stop timer” key. It uses the same saved connection.
+
+Existing working button codes are carried over to the shared connection.
+Changing the connection on one key updates all ClientClock keys on this computer.
+Your coworkers will enter their own code once on their own Stream Deck setup.
+
+The active client key turns green and shows elapsed time. Press it to stop.
+Press another client key to switch. Both the app and keys update automatically.
+If you rename a client in the app, its key follows the name unless you have set
+an optional button label. After adding clients, click “Load clients” in the key
+settings to refresh the dropdown.
+
+Keep ClientClock open while using your Deck. Closing its window minimizes it
+to the taskbar. Launching ClientClock again brings the existing window forward.
+Use File > Exit ClientClock to quit; you will be asked to stop a running timer.
+Stream Deck does not automatically launch ClientClock in this version.
+
+REVIEW AND EXPORT YOUR MONTH
+1. Enter the month as YYYY-MM next to “Timesheet” and click “View month”.
+2. Stop any running timer you want included. Exports exclude unfinished entries.
+3. Double-click an entry to change its client, start, end, or notes.
+4. Use “Add missed time” for work you forgot to track.
+5. Click “Export month” and choose a folder. You receive three Excel-friendly CSVs:
+   • ClientClock-YYYY-MM-details.csv: daily session detail, hours, notes, entry ID.
+   • ClientClock-YYYY-MM-summary.csv: monthly totals for each client/activity.
+   • ClientClock-YYYY-MM-daily.csv: daily actual and rounded billable totals.
+
+Hours are actual decimal hours (1.5 = 1 hour 30 minutes), shown to four decimal
+places. Duration is HH:MM:SS, including totals longer than 24 hours.
+
+The separate Rounded billable hours field rounds each billable entry UP in 0.25-hour
+increments. 40 minutes becomes 0.75 hours; two separate 5-minute entries each
+become 0.25 hours and bill 0.50 hours in total. A zero-duration entry bills zero.
+Client and daily billable totals SUM those rounded billable entries; they are not
+rounded again as a combined total. Non-billable entries show zero billable hours.
+Actual time includes both kinds of entries. Non-billable hours are actual hours,
+not quarter-hour charges. Summary and daily CSVs also include Billable actual
+hours so the two actual categories can be reconciled to total actual time.
+
+Entries crossing midnight are split into daily rows on export. Entries crossing
+month-end count only the time inside the chosen month. Times use your Windows
+local time zone; detailed exports include the UTC offset. Keep the same Windows
+time zone when preparing reports for a month. Manual edits during an autumn
+clock-change repeated hour use Windows’ default interpretation of that hour.
+
+An entry spanning midnight is rounded only ONCE. Its quarter-hour units are
+allocated across its daily/monthly slices using cumulative elapsed time, so the
+pieces add up to the original entry’s rounded total. A short continuation row
+may therefore have 0.00 billable hours even though it has actual tracked time.
+The app’s Today total uses the current local calendar day and includes running
+time; CSV exports contain completed entries only. Stop the timer to include it.
+
+The app rejects overlapping completed entries and future end times. Click Edit
+activity beside the running timer, or double-click its running timesheet row, to
+edit its notes and billing status while it continues. Changes apply to the entry you opened,
+even if you switch clients from Stream Deck while the notes editor is open.
+Stop a running timer before changing its times/client or deleting it.
+To rename or archive a client,
+click the “…” beside its button. Archiving hides the button while preserving
+all recorded time. This first version has no unarchive screen; back up first
+if you are unsure whether to archive a client.
+
+SLEEP, RESTARTS, AND FORGOTTEN TIMERS
+Timers continue through sleep and unexpected restarts; the saved start time is
+never lost. Time away is included until you stop or correct the timer. A message
+appears after eight hours as a reminder to check it. Enable File > Start with
+Windows if you want the app to open at sign-in, or launch it yourself before
+using your Stream Deck keys. It does not automatically stop timers at the end
+of the workday.
+
+YOUR DATA AND BACKUPS
+Data stays in the “data” folder beside ClientClock.exe. No information is sent
+to a cloud service. The Stream Deck connection is restricted to this computer
+and requires the connection code. The code is stored locally in the app folder
+and in your Stream Deck button settings; treat it as private.
+
+The app saves each change to clientclock.sqlite3 immediately. It makes one
+dated backup at the first launch of each day, under data/backups. Backups are
+kept until you remove them. File > Back up data also creates a complete backup
+you can save elsewhere. Backups beside the app do not protect against disk loss.
+
+To restore: fully exit ClientClock, make a copy of the existing data folder,
+then replace data/clientclock.sqlite3 with a saved .sqlite3 backup. If SQLite
+sidecar files ending in -wal or -shm remain after a crash, move those aside with
+the old database. Reopen the app. The connection code is in connection.json and
+does not need replacing when you restore only the timesheet database.
+
+Move the entire folder to move the app and data together. Do not run multiple
+copies from separate folders at once; the default connection port is shared.
+Do not overwrite or delete the data folder when updating the app.
+
+IF A BUTTON DOESN’T WORK
+• “Open ClientClock”: launch the app and verify it is still running.
+• “Pair in settings”: copy the connection code into this key’s settings.
+• “Choose client”: click “Load clients” and select a current client.
+• Yellow alert triangle: check the connection code, port, and selected client.
+• No category after installation: restart the Stream Deck application.
+
+VALIDATION AND SOURCE
+This release passed time-ledger/API checks for timer switching, concurrent
+presses, persistence, overlap prevention, editing, backups, CSV escaping, and
+month/day splits. The plugin was tested as a separate process against a simulated
+Stream Deck WebSocket, and its installer passed Elgato’s packaging validation.
+The standalone Windows app was launched and visually checked. A press on your
+physical Stream Deck remains to be checked after installation and pairing.
+
+Editable Python source and tests are in source/. The Stream Deck plugin source
+is in streamdeck/. The app uses Python’s standard library, bundled into the EXE.
+The plugin includes the ws library and its license in node_modules/ws/LICENSE.
+
