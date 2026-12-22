@@ -56,4 +56,9 @@ assert.equal(ids.clients.children[0].disabled, true, 'same old push does not ren
 state.sent_at++; push();
 assert.equal(ids.clients.children[0].disabled, false);
 receive({}); assert.equal(ids.clients.children.length, 0);
+// A native PhoneBox plugin deliberately has no run API; do not imply controls work there.
+vm.runInNewContext(script, {window:{phonebox:{on:(kind, fn) => receive = fn, data:{}}}, document:{getElementById:id => ids[id], createElement:() => new Element()}, performance:{now:() => now}, setInterval:fn => tick = fn});
+state.sent_at++; push();
+assert.equal(ids.clients.children[0].disabled, true);
+assert.match(ids.status.textContent, /plugin widgets cannot control timers/);
 console.log('PASS: PhoneBox widget client loading, safe text, confirmed timer, start/switch/toggle/stop/show, duplicate press protection, timeout and stale state.');

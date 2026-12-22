@@ -60,13 +60,14 @@ button:active{transform:scale(.98)}button:focus-visible{outline:2px solid #c0c7f
     render();
   }
   function render() {
-    const live = fresh();
+    const canRun = pb && typeof pb.run === 'function';
+    const live = fresh() && canRun;
     if (pending && performance.now() >= pending.until) {
       pending = null; error = 'No timer change confirmed. Check PhoneBox shortcuts before trying again.';
     }
     const active = state && state.active;
     const clients = state && Array.isArray(state.clients) ? state.clients : [];
-    $('status').textContent = !live ? 'Disconnected. Check ClientClock and the PhoneBox desktop agent.' : pending ? 'Saving timer change…' : error || 'Connected · Changes sync with the app and Stream Deck.';
+    $('status').textContent = !canRun ? 'Use a Custom HTML widget or the ClientClock page import. PhoneBox plugin widgets cannot control timers.' : !live ? 'Disconnected. Check ClientClock and the PhoneBox desktop agent.' : pending ? 'Saving timer change…' : error || 'Connected · Changes sync with the app and Stream Deck.';
     const current = clients.find(c => active && c.id === active.client_id);
     $('activeName').textContent = !live ? 'Waiting for connection' : active ? current ? current.name : 'Activity running' : 'Ready when you are';
     $('clock').textContent = live && active ? clock(receivedAt + (performance.now() - receivedMono) / 1000 - active.start) : '00:00:00';

@@ -1,9 +1,11 @@
 {
   "name": "clientclock-tools",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "private": true,
   "scripts": {
     "test": "node tests/test_plugin.cjs && node tests/test_inspector.cjs && node tests/test_phonebox_widget.cjs"
   },
-  "devDependencies": {"@elgato/cli": "1.10.6"}
+  "devDependencies": {
+    "@elgato/cli": "1.10.6"
+  }
 }

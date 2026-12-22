@@ -25,7 +25,9 @@ See [the Windows guide](docs/Windows%20guide.txt) and [quick-start PDF](docs/STA
 
 The optional [PhoneBox](https://github.com/ersinkoc/phonebox) integration provides client buttons, toggle/start/stop, switching, a live current timer, and an Open app button. It uses the same local API and ledger as Stream Deck. There is no connection code to re-enter: shortcuts run ClientClock from its existing folder on the PC.
 
-Enable it in **File → PhoneBox setup**, then follow [PhoneBox setup](phonebox/README.md). It uses a Custom HTML widget and three configured PhoneBox shortcuts, rather than a native PhoneBox plugin. The bridge and widget are covered by automated tests; a physical phone/agent test is still needed.
+In ClientClock 1.5.1, open **File → PhoneBox setup → Add ClientClock to PhoneBox**. It adds the page and three shortcuts together, with a local backup and checks against conflicting edits. No settings need copying. See [PhoneBox setup](phonebox/README.md).
+
+This uses a Custom HTML page. PhoneBox's native plugin ZIPs cannot run shortcuts, so their uploader cannot install the timer controls. An optional `ClientClock-page.json` is provided for **Pages → Import**. Automated tests cover setup, the bridge, and widget; a physical phone/agent test is still needed.
 
 ## Run from source
 

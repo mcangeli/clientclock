@@ -1,3 +1,14 @@
+CLIENTCLOCK 1.5.1 — SIMPLER PHONEBOX SETUP
+
+In ClientClock, open File > PhoneBox setup > Add ClientClock to PhoneBox.
+This adds its page and three shortcuts together; no settings need copying.
+Save any changes in PhoneBox first, then reload its settings after setup.
+If your phone uses selected pages, enable ClientClock in PhoneBox > Phones.
+
+PhoneBox's Plugins ZIP uploader cannot install these controls: native plugins
+cannot run timer shortcuts. The optional ClientClock-page.json belongs under
+Pages > Import and imports only the panel. See phonebox/README.md for details.
+The setup saves a local backup and preserves existing pages and settings.
 CLIENTCLOCK 1.5 — PHONEBOX CONTROLS
 
 New: File > PhoneBox setup enables a local PhoneBox panel with client buttons,
@@ -202,4 +213,5 @@ physical Stream Deck remains to be checked after installation and pairing.
 Editable Python source and tests are in source/. The Stream Deck plugin source
 is in streamdeck/. The app uses Python’s standard library, bundled into the EXE.
 The plugin includes the ws library and its license in node_modules/ws/LICENSE.
+
 

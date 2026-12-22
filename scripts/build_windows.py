@@ -16,6 +16,7 @@ def main():
     if bundle.exists():
         raise SystemExit('dist/ClientClock already exists. Move it aside before building a fresh copy.')
     bundle.mkdir(parents=True)
+    subprocess.run([sys.executable, str(ROOT/'scripts/build_phonebox_page.py')], check=True, cwd=ROOT)
     subprocess.run([sys.executable, '-m', 'PyInstaller', '--noconfirm', '--onefile', '--windowed',
                     '--name', 'ClientClock', '--icon', str(ROOT/'source/clientclock.ico'),
                     '--distpath', str(bundle), '--workpath', str(ROOT/'build/pyinstaller'),

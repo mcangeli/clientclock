@@ -625,15 +625,58 @@ class App:
                 status.config(text=self.phonebox.status)
                 win.after(1000, update_status)
         win.after(1000, update_status)
-        text = tk.Text(frame, width=72, height=13, wrap='word', font=('Consolas', 9))
-        snippet = json.dumps(phonebox.shortcut_settings(), indent=2, ensure_ascii=False)
-        text.insert('1.0', snippet)
-        text.config(state='disabled')
-        text.pack(fill='both', expand=True, pady=8)
-        def copy():
-            self.root.clipboard_clear()
-            self.root.clipboard_append(snippet)
-        ttk.Button(frame, text='Copy shortcut settings', command=copy).pack(fill='x')
+        ttk.Label(frame, text='Save any edits in PhoneBox first. The button below adds a ClientClock\n'
+                  'page and three shortcuts; existing pages and settings are kept.\n'
+                  'A backup is saved in your local data/backups folder.', wraplength=520).pack(anchor='w', pady=8)
+        def install():
+            install_button.config(state='disabled', text='Adding ClientClock…')
+            result = queue.Queue()
+            # Read Tk variables only on the UI thread.
+            try:
+                selected_port = phonebox.port_number(port.get())
+            except ValueError as exc:
+                install_button.config(state='normal', text='Add ClientClock to PhoneBox')
+                messagebox.showerror('PhoneBox setup', str(exc), parent=win)
+                return
+            def work():
+                try:
+                    result.put((True, phonebox.install_controls(BASE, DATA, selected_port)))
+                except Exception as exc:
+                    result.put((False, str(exc)))
+            def finish():
+                if not win.winfo_exists():
+                    return
+                try:
+                    ok, text = result.get_nowait()
+                except queue.Empty:
+                    win.after(100, finish)
+                    return
+                install_button.config(state='normal', text='Add ClientClock to PhoneBox')
+                if ok:
+                    try:
+                        self.phonebox.configure(True, selected_port)
+                        enabled.set(True)
+                    except OSError:
+                        text += '\nEnable PhoneBox and Save to start publishing the timer.'
+                    messagebox.showinfo('PhoneBox ready', text + '\nIf your phone uses a selected page list, enable ClientClock under PhoneBox → Phones.', parent=win)
+                else:
+                    messagebox.showerror('PhoneBox setup', text, parent=win)
+            threading.Thread(target=work, daemon=True).start()
+            win.after(100, finish)
+        install_button = ttk.Button(frame, text='Add ClientClock to PhoneBox', style='Accent.TButton', command=install)
+        install_button.pack(fill='x', pady=8)
+        advanced = ttk.Frame(frame)
+        advanced.pack(fill='x')
+        def show_advanced():
+            if advanced.winfo_children():
+                for child in advanced.winfo_children():
+                    child.destroy()
+                return
+            text = tk.Text(advanced, width=72, height=9, wrap='word', font=('Consolas', 9))
+            text.insert('1.0', json.dumps(phonebox.shortcut_settings(), indent=2, ensure_ascii=False))
+            text.config(state='disabled')
+            text.pack(fill='both', expand=True, pady=8)
+        ttk.Button(frame, text='Advanced: show shortcut settings', command=show_advanced).pack(fill='x')
         ttk.Button(frame, text='Open PhoneBox widget & instructions',
                    command=lambda: os.startfile(BASE/'phonebox')).pack(fill='x', pady=(8, 0))
 
